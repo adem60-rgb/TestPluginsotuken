@@ -3,6 +3,7 @@ package com.otuken.live
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.Qualities
+import com.lagradost.cloudstream3.utils.newExtractorLink
 
 class OtukenLiveProvider : MainAPI() {
     override var mainUrl = "https://example.com"
@@ -28,10 +29,7 @@ class OtukenLiveProvider : MainAPI() {
             isHorizontalImages = true
         )
 
-        return HomePageResponse(
-            list = listOf(homeList),
-            hasNext = false
-        )
+        return newHomePageResponse(homeList, hasNext = false)
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
@@ -62,14 +60,14 @@ class OtukenLiveProvider : MainAPI() {
         callback: (ExtractorLink) -> Unit
     ): Boolean {
         callback.invoke(
-            ExtractorLink(
+            newExtractorLink(
                 source = this.name,
                 name = this.name,
-                url = data,
-                referer = mainUrl,
-                quality = Qualities.Unknown.value,
-                isM3u8 = data.contains(".m3u8", ignoreCase = true)
-            )
+                url = data
+            ) {
+                this.referer = mainUrl
+                this.quality = Qualities.Unknown.value
+            }
         )
         return true
     }
