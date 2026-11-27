@@ -2,7 +2,6 @@ package com.otuken.live
 
 import android.content.Context
 import com.lagradost.cloudstream3.*
-import com.lagradost.cloudstream3.AcraApplication.Companion.context as appContext
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.Qualities
 import com.lagradost.cloudstream3.utils.newExtractorLink
@@ -26,8 +25,10 @@ class OtukenLiveProvider : MainAPI() {
     private var cachedChannels: List<LiveChannel> = emptyList()
     private var lastConfigKey: String = ""
 
+    private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
+
     private fun readConfig(): Quad<String, String, String, String> {
-        val ctx = appContext ?: return Quad("", "", "", "")
+        val ctx = CloudStreamApp.context ?: return Quad("", "", "", "")
         val prefs = ctx.getSharedPreferences("otuken_live_prefs", Context.MODE_PRIVATE)
         val xUrl = prefs.getString("xtream_url", "")?.trim().orEmpty()
         val xUser = prefs.getString("xtream_user", "")?.trim().orEmpty()
@@ -35,8 +36,6 @@ class OtukenLiveProvider : MainAPI() {
         val m3u = prefs.getString("m3u_url", "")?.trim().orEmpty()
         return Quad(xUrl, xUser, xPass, m3u)
     }
-
-    private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
 
     private suspend fun getChannels(): List<LiveChannel> {
         val (xtreamUrl, xtreamUser, xtreamPass, m3uUrl) = readConfig()
