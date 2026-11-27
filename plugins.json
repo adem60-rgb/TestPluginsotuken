@@ -21,10 +21,10 @@
         "name": "ExampleProvider"
     },
     {
-        "fileHash": "sha256-354b416afdb3cd8ce1b78ca47ec45cf860c82bcdc4782fbd275565e3e1216c70",
+        "fileHash": "sha256-78fa51b42d26611530ec56a7d40b5660285578067bff4a37f9e60d5d15f4e9e9",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/adem60-rgb/TestPluginsotuken",
-        "fileSize": 9259,
+        "fileSize": 20384,
         "status": 1,
         "language": "tr",
         "authors": [
